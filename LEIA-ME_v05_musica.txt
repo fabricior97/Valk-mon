@@ -1,0 +1,7 @@
+VALKÉMON - Versão 0.5 - MÚSICA DO JOGO
+- Música "Symphony of the Traveler Across the Land" comprimida:
+  4,2 MB -> 1,4 MB (mono, 64 kbps) em www/audio/tema.mp3
+- Toca em loop a partir do primeiro toque na tela (regra do Android).
+- Segue as Configurações: Som liga/desliga, Volume controla a música.
+- Pausa ao sair do app e volta ao retornar.
+- Inclui tudo da v0.4 (configurações, shader, assinatura).
