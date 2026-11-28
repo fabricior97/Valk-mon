@@ -10,6 +10,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-
   overflow: hidden; background: #0a1448;
   font-family: "Courier New", Courier, monospace;
 }
+#fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; pointer-events: none; image-rendering: pixelated; }
 #bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 
 /* ---------- Menu (cobre exatamente o menu desenhado na imagem) ---------- */
@@ -58,3 +59,30 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-
 }
 #loading img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 #loading.hide { opacity: 0; pointer-events: none; }
+
+/* ---------- Configuracoes ---------- */
+#settings {
+  position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 20, .55); touch-action: auto;
+}
+#settings.hidden { display: none; }
+#settings .panel {
+  width: 52%; padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  background: #141b36; color: #fff;
+  border: calc(var(--u) * .4) solid #eef1fa; border-radius: calc(var(--u) * 1.3);
+  box-shadow: inset 0 0 0 calc(var(--u) * .3) #3a4570;
+  font-size: calc(var(--u) * 2.4);
+}
+#settings h2 { margin: 0 0 calc(var(--u) * 1.5); font-size: 1.3em; text-align: center; color: #ffd84a; }
+#settings .row { display: flex; align-items: center; gap: calc(var(--u) * 1.5); margin: calc(var(--u) * 1.2) 0; }
+#settings .row span { flex: 1; }
+#settings button {
+  font: inherit; font-weight: bold; color: #fff; cursor: pointer;
+  background: #2f74e6; border: calc(var(--u) * .3) solid #eef1fa; border-radius: calc(var(--u) * .6);
+  padding: calc(var(--u) * .5) calc(var(--u) * 1.5);
+}
+#settings .tog { min-width: calc(var(--u) * 13); }
+#settings .tog.off { background: #5a6079; }
+#settings input[type=range] { flex: 1.3; height: calc(var(--u) * 3); accent-color: #2f74e6; touch-action: auto; }
+#settings #volVal { width: calc(var(--u) * 4); text-align: right; }
+#settings #optClose { display: block; margin: calc(var(--u) * 1.8) auto 0; }

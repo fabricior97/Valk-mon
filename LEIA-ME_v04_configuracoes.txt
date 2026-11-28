@@ -1,0 +1,27 @@
+VALKÉMON - Versão 0.4 - CONFIGURAÇÕES + SHADER + SOM + APP ASSINADO
+
+O QUE MUDOU
+- "Opções" no menu agora abre a tela de Configurações:
+    * Shader 4K (xBR): liga/desliga o seu shader 4k_resolution.glsl (WebGL).
+      Com ele ligado a imagem passa pelo shader (cor, contraste, saturação
+      e upscale xBR quando a imagem for menor que a tela).
+    * Som: liga/desliga música de fundo e efeitos do menu.
+    * Volume: 0 a 100.
+  As opções ficam salvas no aparelho.
+- Música chiptune e "bip" ao mudar/escolher opção (gerados por código).
+- App ASSINADO com chave própria (app/valkemon.jks). O GitHub agora gera
+  Valkemon.apk (release assinado). Na 1ª vez DESINSTALE o APK antigo
+  (assinatura diferente); depois as atualizações instalam por cima.
+
+ARQUIVOS NOVOS
+  www/shaders/4k_resolution.glsl  seu shader (original)
+  www/js/shader_src.js            o shader embutido (gere de novo se editar o .glsl)
+  www/js/shader.js  www/js/audio.js
+  app/valkemon.jks                chave de assinatura (senha valkemon123) - NÃO PERCA
+
+TERMUX
+  cd ~/Valk-mon
+  unzip -o /sdcard/Download/valkemon_v04_config_20261128_1314.zip
+  git add -A
+  git commit -m "v0.4 configuracoes shader som assinatura"
+  git push -u origin HEAD

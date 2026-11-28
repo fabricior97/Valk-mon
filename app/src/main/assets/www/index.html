@@ -10,6 +10,7 @@
 <div id="loading"><img src="img/loading.gif" alt="" draggable="false"></div>
 <div id="stage">
   <img id="bg" src="img/title.png" alt="" draggable="false">
+  <canvas id="fx"></canvas>
 
   <ul id="menu">
     <li data-act="play"><span class="arrow">&#9654;</span>Jogar</li>
@@ -17,8 +18,21 @@
     <li data-act="exit"><span class="arrow">&#9654;</span>Sair</li>
   </ul>
 
+  <div id="settings" class="hidden">
+    <div class="panel">
+      <h2>Configura&ccedil;&otilde;es</h2>
+      <div class="row"><span>Shader 4K (xBR)</span><button class="tog" id="optShader">LIGADO</button></div>
+      <div class="row"><span>Som</span><button class="tog" id="optSound">LIGADO</button></div>
+      <div class="row"><span>Volume</span><input type="range" id="optVolume" min="0" max="100" step="5"><b id="volVal">70</b></div>
+      <button id="optClose">Voltar</button>
+    </div>
+  </div>
+
   <div id="dialog"><span id="dtext"></span><span id="caret">&#9660;</span></div>
 </div>
+<script src="js/shader_src.js"></script>
+<script src="js/shader.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
