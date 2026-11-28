@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fabricior97.valkmapeditor'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.fabricior97.valkmapeditor'
+        minSdk 21          // Android 5.0+ (roda no Galaxy J5 Prime)
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+
+    // Mesma chave do jogo (app/valkemon.jks): assinatura fixa, atualiza sem desinstalar
+    signingConfigs {
+        valkemon {
+            storeFile file('../app/valkemon.jks')
+            storePassword 'valkemon123'
+            keyAlias 'valkemon'
+            keyPassword 'valkemon123'
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.valkemon
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.valkemon
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
