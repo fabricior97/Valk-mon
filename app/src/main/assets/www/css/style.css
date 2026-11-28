@@ -49,3 +49,12 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-
 #caret { margin-left: auto; font-size: .8em; animation: blink .9s steps(1) infinite; visibility: hidden; }
 #caret.on { visibility: visible; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Tela de carregamento (GIF) ---------- */
+#loading {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 10;
+  background: #000; display: flex; align-items: center; justify-content: center;
+  opacity: 1; transition: opacity .45s ease;
+}
+#loading img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+#loading.hide { opacity: 0; pointer-events: none; }

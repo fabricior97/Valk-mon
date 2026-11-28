@@ -20,7 +20,18 @@
       if (i < msg.length) dTimer = setTimeout(step, 28); else caret.className = 'on';
     })();
   }
-  say('Bem-vindo ao mundo de Valkémon!');
+  /* tela de carregamento: espera 1 volta do GIF (3,1 s) e a imagem de fundo */
+  var loading = document.getElementById('loading'), bg = document.getElementById('bg');
+  var t0 = Date.now(), MIN = 3100, started = false;
+  function ready() {
+    if (started) return; started = true;
+    setTimeout(function () {
+      loading.classList.add('hide');
+      setTimeout(function () { loading.style.display = 'none'; say('Bem-vindo ao mundo de Valkémon!'); }, 450);
+    }, Math.max(0, MIN - (Date.now() - t0)));
+  }
+  if (bg.complete && bg.naturalWidth) ready();
+  else { bg.addEventListener('load', ready); bg.addEventListener('error', ready); }
 
   /* menu: toque / deslizar deixa a opcao AZUL */
   var menu = document.getElementById('menu');

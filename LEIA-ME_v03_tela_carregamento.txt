@@ -1,0 +1,116 @@
+=====================================================================
+ VALKÉMON - SUN AND MOON
+ Versão 0.3 - TELA DE CARREGAMENTO + TELA INICIAL  (valkemon_v03_tela_carregamento.zip)
+=====================================================================
+Repositório: https://github.com/fabricior97/Valk-mon
+
+---------------------------------------------------------------------
+1) O QUE MUDOU NA v0.3 (e v0.2)
+---------------------------------------------------------------------
+v0.3 - TELA DE CARREGAMENTO: ao abrir o app aparece primeiro o GIF
+"LOADING" que você enviou (img/loading.gif, fundo preto, tela cheia).
+Ele toca uma volta completa (~3,1 s), espera a imagem da tela inicial
+terminar de carregar e some com um fade suave. Só então o menu
+aparece e o texto "Bem-vindo ao mundo de Valkémon!" começa a ser
+digitado. (Ajuste o tempo mínimo em js/main.js: MIN = 3100.)
+
+v0.2 - A tela inicial agora é EXATAMENTE a imagem de referência que você
+enviou. Antes eu tinha redesenhado a cena por código; agora:
+
+  - A sua imagem (1672x941) é o FUNDO do jogo:
+        app/src/main/assets/www/img/title.png
+    (logo, céu dia/noite, treinador, monstrinho, cidade, tudo igual).
+  - O MENU (Jogar / Opções / Sair) e a CAIXA DE TEXTO ("Bem-vindo ao
+    mundo de Valkémon!") são HTML de verdade, colocados exatamente em
+    cima dos que estão desenhados na imagem (mesma posição e tamanho).
+  - AO TOCAR numa opção ela fica AZUL. DESLIZANDO o dedo pelas opções
+    o azul acompanha. Ao soltar, a opção é ativada. A setinha ▶ indica
+    a opção atual.
+  - Caixa de texto com efeito "máquina de escrever".
+  - "Sair" fecha o app no Android.
+  - Trocar a tela inicial no futuro = só substituir img/title.png
+    (mantendo a proporção 16:9) e, se o menu mudar de lugar, ajustar
+    as porcentagens de #menu e #dialog em css/style.css.
+
+Também continua valendo a correção do build (v0.1b): o workflow do
+GitHub não usa mais o passo "setup-android" que quebrava.
+
+---------------------------------------------------------------------
+2) COMO O PROJETO É FEITO
+---------------------------------------------------------------------
+HTML5 (HTML + CSS + JavaScript puro) dentro de um app Android mínimo
+(Java, sem bibliotecas extras) que abre um WebView em tela cheia, na
+horizontal, com a tela sempre ligada.
+
+  - O palco é 16:9 e escala com a tela (unidade CSS --u).
+  - O menu usa Pointer Events: pointerdown deixa azul, pointermove
+    acompanha o dedo (elementFromPoint), pointerup ativa a opção.
+    Funciona também com mouse e teclado (setas + Enter) no PC.
+  - Ponte JS -> Android para o botão "Sair" (MainActivity.java).
+
+---------------------------------------------------------------------
+3) ESTRUTURA DOS ARQUIVOS
+---------------------------------------------------------------------
+  app/src/main/assets/www/index.html     página do jogo
+  app/src/main/assets/www/img/title.png  imagem da tela inicial
+  app/src/main/assets/www/img/loading.gif  GIF da tela de carregamento
+  app/src/main/assets/www/css/style.css  posição/estilo do menu e texto
+  app/src/main/assets/www/js/main.js     menu azul, texto, botões
+  app/src/main/java/.../MainActivity.java  app Android (WebView)
+  app/src/main/AndroidManifest.xml       configuração do app
+  app/build.gradle, build.gradle, settings.gradle   projeto Gradle
+  .github/workflows/build-apk.yml        COMPILA O APK NO GITHUB
+  termux_gitpush.sh                      script de git push no Termux
+  LEIA-ME_v03_tela_carregamento.txt      este arquivo
+
+Teste rápido sem compilar: abra www/index.html no navegador.
+
+---------------------------------------------------------------------
+4) COMO OBTER O APK
+---------------------------------------------------------------------
+O ambiente onde gero os zips não tem Android SDK, então o APK é
+compilado pelo GitHub Actions quando você faz o push:
+
+  1. Faça o push (passo 5).
+  2. Acompanhe em https://github.com/fabricior97/Valk-mon/actions
+  3. Baixe o Valkemon-debug.apk em
+     https://github.com/fabricior97/Valk-mon/releases
+  4. Instale (permita "fontes desconhecidas").
+
+---------------------------------------------------------------------
+5) COMANDOS DO TERMUX (git push)
+---------------------------------------------------------------------
+Com o zip na pasta Download do celular:
+
+  cd ~/Valk-mon
+  unzip -o /sdcard/Download/valkemon_v03_tela_carregamento.zip
+  git add -A
+  git commit -m "v0.3 tela de carregamento"
+  git push -u origin HEAD
+
+Login do push: usuário fabricior97 e, como SENHA, o token de acesso
+pessoal (permissões "repo" e "workflow"). Senha normal não funciona.
+Se o Termux usar outra conta salva, limpe com:
+  rm -f ~/.git-credentials
+  git remote set-url origin https://fabricior97@github.com/fabricior97/Valk-mon.git
+
+Atalho: bash termux_gitpush.sh /sdcard/Download/valkemon_v03_tela_carregamento.zip "v0.3"
+
+---------------------------------------------------------------------
+6) AVISO SOBRE A IMAGEM
+---------------------------------------------------------------------
+A imagem de fundo contém elementos de franquia existente (personagem
+amarelo, bola vermelha/branca e estilo de logo). Para uso pessoal e
+testes está ok, mas se o repositório for PÚBLICO ou o app for
+distribuído, isso pode gerar problema de direitos autorais. Quando
+quiser, trocamos esses elementos por arte original sem mexer no resto.
+
+---------------------------------------------------------------------
+7) PRÓXIMOS PASSOS (sugestão)
+---------------------------------------------------------------------
+  v0.4  Tela "Novo jogo": nome do treinador e escolha do inicial
+  v0.5  Mapa 2D em tiles com movimento (D-pad na tela) e colisão
+  v0.6  Encontros em grama alta e tela de batalha
+  v0.7  Captura de monstros, time e bolsa
+Cada versão vem em um zip com nome diferente + um txt explicando.
+=====================================================================
