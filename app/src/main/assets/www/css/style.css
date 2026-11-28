@@ -4,9 +4,8 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-
 
 /* palco 16:9 (a imagem de fundo tem 1672x941) */
 #stage {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--u) * 100); height: calc(var(--u) * 56.25);
-  transform: translate(-50%, -50%);
+  /* TELA CHEIA: ocupa a tela toda (sem faixas pretas) */
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
   overflow: hidden; background: #0a1448;
   font-family: "Courier New", Courier, monospace;
 }

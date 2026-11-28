@@ -1,0 +1,5 @@
+VALKÉMON - Versão 0.6 - TELA CHEIA
+- O jogo ocupa a tela toda (sem faixas pretas nas laterais).
+- Barras do Android escondidas e área do entalhe (notch) usada.
+- Em celulares mais compridos que 16:9 a imagem estica um pouco na largura.
+- Inclui v0.4 e v0.5.
