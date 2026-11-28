@@ -137,3 +137,11 @@ Observação sobre arte: o treinador, o monstrinho, o logo e a cidade
 são criações originais para este projeto (não usam personagens nem
 logos de franquias existentes).
 =====================================================================
+
+---------------------------------------------------------------------
+CORREÇÃO v0.1b (valkemon_v01b_fix_build.zip)
+---------------------------------------------------------------------
+O 1o build falhou no passo "android-actions/setup-android" (tentava
+instalar o pacote 'tools', que não existe mais). Removi esse passo: o
+runner do GitHub já tem o Android SDK; agora só aceitamos as licenças.
+Só o arquivo .github/workflows/build-apk.yml mudou.
