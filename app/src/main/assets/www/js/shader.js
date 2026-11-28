@@ -2,10 +2,12 @@
  * Desenha a imagem de fundo (img/title.png) num <canvas> passando pelo shader.
  * O mesmo arquivo .glsl e compilado como VERTEX e como FRAGMENT (igual ao Apexme).
  * API: VShader.setEnabled(true/false)
+ * CORRECAO: a imagem original NUNCA e escondida. Se o shader sair em branco/preto,
+ * ele se desliga sozinho e a tela inicial continua aparecendo.
  */
 (function () {
   'use strict';
-  var canvas, gl, prog, tex, img, ok = false, enabled = false, loc = {};
+  var canvas, gl, prog, tex, img, ok = false, enabled = false, loc = {}, broken = false;
 
   function compile(type, define) {
     var sh = gl.createShader(type);
@@ -57,13 +59,34 @@
   var uploaded = false;
   function upload() {
     if (!ok) return;
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    uploaded = true; draw();
+    try {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      uploaded = true;
+    } catch (e) { console.warn(e); fail(); return; }
+    draw();
+  }
+
+  function fail() {
+    broken = true; enabled = false;
+    if (canvas) canvas.style.display = 'none';
+    if (img) img.style.visibility = 'visible';
+  }
+
+  /* confere se o shader realmente pintou algo (nao transparente / nao preto) */
+  function looksBlank(w, h) {
+    try {
+      var px = new Uint8Array(4), pts = [[.25, .25], [.5, .5], [.75, .75], [.5, .2], [.2, .6]];
+      for (var i = 0; i < pts.length; i++) {
+        gl.readPixels(Math.floor(w * pts[i][0]), Math.floor(h * pts[i][1]), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (px[3] > 0 && (px[0] + px[1] + px[2]) > 12) return false;
+      }
+      return true;
+    } catch (e) { return false; }
   }
 
   function draw() {
-    if (!ok || !uploaded || !enabled) return;
+    if (!ok || !uploaded || !enabled || broken) return;
     var dpr = window.devicePixelRatio || 1, r = canvas.getBoundingClientRect();
     var w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -74,14 +97,15 @@
     gl.uniform2f(loc.texel, 1 / img.naturalWidth, 1 / img.naturalHeight);
     gl.uniform2f(loc.pixel, 1 / w, 1 / h);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (looksBlank(w, h)) fail();
   }
 
   window.VShader = {
-    supported: function () { return ok; },
+    supported: function () { return ok && !broken; },
     setEnabled: function (on) {
-      enabled = !!on && ok;
-      canvas.style.display = enabled ? 'block' : 'none';
-      img.style.visibility = enabled ? 'hidden' : 'visible';
+      enabled = !!on && ok && !broken;
+      if (canvas) canvas.style.display = enabled ? 'block' : 'none';
+      if (img) img.style.visibility = 'visible'; /* a imagem original fica sempre embaixo */
       draw();
       return enabled;
     }
