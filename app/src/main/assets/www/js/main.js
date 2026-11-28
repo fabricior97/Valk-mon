@@ -1,5 +1,6 @@
 /* Valkémon Sun and Moon - v0.2 - tela inicial (igual a imagem de referencia)
  * Fundo = img/title.png. Menu e caixa de texto sao HTML de verdade por cima.
+ * "Jogar" abre o mundo 3D explorável (js/world.js).
  */
 (function () {
   'use strict';
@@ -51,16 +52,22 @@
     var li = el && el.closest ? el.closest('#menu li') : null;
     return li ? items.indexOf(li) : -1;
   }
+  function worldOpen() { return !!(window.ValkWorld && ValkWorld.isRunning && ValkWorld.isRunning()); }
   function activate(i) {
     var act = items[i].getAttribute('data-act');
     if (window.VAudio) VAudio.select();
-    if (act === 'play') say('Em breve: sua aventura em Valkémon começa aqui!');
+    if (act === 'play') {
+      if (window.ValkWorld) ValkWorld.start();
+      else say('Em breve: sua aventura em Valkémon começa aqui!');
+    }
     else if (act === 'options') openSettings();
     else {
       say('Até a próxima, treinador!');
       setTimeout(function () { if (window.Android && window.Android.exit) window.Android.exit(); }, 1100);
     }
   }
+  /* ao voltar do mundo 3D pelo botao Menu */
+  window.ValkOnWorldExit = function () { setSel(cur, false); say('Bem-vindo ao mundo de Valkémon!'); };
 
   menu.addEventListener('pointerdown', function (e) {
     var i = idxAt(e.clientX, e.clientY); if (i < 0) return;
@@ -80,6 +87,7 @@
   menu.addEventListener('pointercancel', function () { pressed = false; });
 
   window.addEventListener('keydown', function (e) {
+    if (worldOpen()) return;                       /* no mundo 3D o teclado controla o personagem */
     if (!panel.classList.contains('hidden')) { if (e.key === 'Escape') document.getElementById('optClose').click(); return; }
     if (e.key === 'ArrowDown') { setSel((cur + 1) % items.length, true); e.preventDefault(); }
     else if (e.key === 'ArrowUp') { setSel((cur + items.length - 1) % items.length, true); e.preventDefault(); }

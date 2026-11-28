@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Valkémon Sun and Moon</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/world.css">
 </head>
 <body>
 <div id="loading"><img src="img/loading.gif" alt="" draggable="false"></div>
@@ -30,9 +31,24 @@
 
   <div id="dialog"><span id="dtext"></span><span id="caret">&#9660;</span></div>
 </div>
+
+<!-- Mundo 3D explor&aacute;vel (aparece ao tocar em Jogar) -->
+<div id="world" class="hidden">
+  <canvas id="wcanvas"></canvas>
+  <div id="wload" class="hidden">Carregando mundo&hellip;</div>
+  <div id="wtoast"></div>
+  <button id="wmenu" type="button">&#9776; Menu</button>
+  <div id="wpad"><div id="wknob"></div></div>
+  <button id="wrun" type="button">Correr</button>
+</div>
+
 <script src="js/shader_src.js"></script>
 <script src="js/shader.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/glb_data.js"></script>
+<script src="js/player_data.js"></script>
+<script src="js/world_core.js"></script>
+<script src="js/world.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
