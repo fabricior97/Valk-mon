@@ -1,0 +1,139 @@
+=====================================================================
+ VALKÉMON - SUN AND MOON
+ Versão 0.1 - TELA INICIAL (zip: valkemon_v01_tela_inicial.zip)
+=====================================================================
+Repositório: https://github.com/fabricior97/Valk-mon
+
+---------------------------------------------------------------------
+1) O QUE É ESTE PROJETO
+---------------------------------------------------------------------
+Um jogo 2D de RPG de captura de monstros, em pixel art no estilo dos
+jogos de GBA, para Android. Nesta versão 0.1 existe só a TELA INICIAL:
+
+  - Paisagem em pixel art: metade DIA (sol, nuvens brancas) e metade
+    NOITE (lua, estrelas piscando, nuvens roxas), com mar, montanha
+    nevada, floresta, cidade com torre, cachoeira, treinador e um
+    monstrinho companheiro olhando para o horizonte.
+  - Logo "Valkémon Sun and Moon" (o "o" do nome é um disco metade
+    sol / metade lua).
+  - Menu: Jogar / Opções / Sair.
+  - AO TOCAR numa opção ela fica AZUL. DESLIZANDO o dedo pelas opções
+    o azul acompanha o dedo. Ao soltar, a opção é ativada.
+  - Caixa de diálogo no rodapé com efeito "máquina de escrever":
+    "Bem-vindo ao mundo de Valkémon!"
+  - "Sair" fecha o app no Android.
+
+Toda a arte é desenhada por código (nada de imagens externas), então o
+projeto é leve e a arte é 100% original.
+
+---------------------------------------------------------------------
+2) COMO O PROJETO FOI FEITO
+---------------------------------------------------------------------
+O jogo é HTML5 (HTML + CSS + JavaScript puro) dentro de um app Android
+nativo mínimo que só abre um WebView em tela cheia, na horizontal.
+
+  - A cena é desenhada num <canvas> de 320x180 pixels (resolução tipo
+    GBA/DS) e ampliada sem suavização (pixel perfeito).
+  - O céu dia/noite usa dithering (padrão Bayer 4x4) para a transição
+    ficar com cara de pixel art. Sol, lua, estrelas, nuvens e brilhos
+    na água são animados a ~11 quadros por segundo (leve para celular
+    simples, ex.: Galaxy J5 Prime).
+  - O logo, o menu e a caixa de texto são elementos HTML/CSS por cima
+    do canvas; o tamanho de tudo escala com a tela (unidade --u).
+  - O menu usa Pointer Events: pointerdown deixa azul, pointermove
+    acompanha o dedo (elementFromPoint), pointerup ativa a opção.
+    Também funciona com mouse e teclado (setas + Enter) no PC.
+  - O app Android (Java, sem bibliotecas extras) carrega
+    file:///android_asset/www/index.html, trava em paisagem, mantém a
+    tela ligada e esconde as barras do sistema. Há uma ponte JS ->
+    Android para o botão "Sair".
+
+---------------------------------------------------------------------
+3) ESTRUTURA DOS ARQUIVOS
+---------------------------------------------------------------------
+  app/src/main/assets/www/index.html   página do jogo
+  app/src/main/assets/www/css/style.css  logo, menu, diálogo
+  app/src/main/assets/www/js/main.js   arte em pixel art + menu + texto
+  app/src/main/java/.../MainActivity.java  app Android (WebView)
+  app/src/main/AndroidManifest.xml     configuração do app
+  app/build.gradle, build.gradle, settings.gradle   projeto Gradle
+  .github/workflows/build-apk.yml      COMPILA O APK NO GITHUB
+  termux_gitpush.sh                    script de git push no Termux
+  LEIA-ME_v01_tela_inicial.txt         este arquivo
+
+Dica: para testar rápido SEM compilar, abra
+app/src/main/assets/www/index.html no navegador do celular/PC.
+
+---------------------------------------------------------------------
+4) COMO OBTER O APK (COMPILADO)
+---------------------------------------------------------------------
+IMPORTANTE: o ambiente onde eu gerei este zip não tem o Android SDK
+nem internet para baixá-lo, então eu NÃO consegui gerar o .apk aqui.
+Em vez disso o projeto já vem com um GitHub Actions que compila o APK
+sozinho assim que você faz o push:
+
+  1. Faça o push (passo 5 abaixo).
+  2. Abra  https://github.com/fabricior97/Valk-mon/actions
+     e espere o "Compilar APK" ficar verde (~3-5 min).
+  3. Baixe o APK em  https://github.com/fabricior97/Valk-mon/releases
+     (arquivo Valkemon-debug.apk) - dá para baixar direto no celular.
+  4. Instale (permita "instalar apps de fontes desconhecidas").
+
+Se o push for em um repositório privado, o Releases também fica
+privado: entre logada(o) na conta pelo navegador para baixar.
+Alternativa: abrir esta pasta no Android Studio e usar Build > Build
+APK(s).
+
+---------------------------------------------------------------------
+5) COMANDOS DO TERMUX (git push)
+---------------------------------------------------------------------
+Baixe o zip para a pasta Download do celular e rode no Termux:
+
+  # só na primeira vez (dá acesso aos arquivos do celular)
+  termux-setup-storage
+
+  # instala ferramentas
+  pkg update -y && pkg install -y git unzip
+
+  # clona o repositório (só na primeira vez)
+  cd ~
+  git clone https://github.com/fabricior97/Valk-mon.git
+  cd Valk-mon
+
+  # descompacta o zip por cima do projeto
+  unzip -o /sdcard/Download/valkemon_v01_tela_inicial.zip
+
+  # identifica você no git (só na primeira vez)
+  git config --global user.name "fabricior97"
+  git config --global user.email "fabricior97@users.noreply.github.com"
+
+  # envia para o GitHub
+  git add -A
+  git commit -m "v0.1 tela inicial"
+  git push -u origin HEAD
+
+No push o GitHub pede usuário e SENHA: a senha é um TOKEN de acesso
+pessoal (GitHub > Settings > Developer settings > Personal access
+tokens, com permissão "repo" e "workflow"). Senha normal não funciona.
+
+Atalho (faz tudo de uma vez, o script vem dentro do zip):
+
+  bash termux_gitpush.sh /sdcard/Download/valkemon_v01_tela_inicial.zip "v0.1 tela inicial"
+
+Se o script ainda não estiver no celular, extraia só ele:
+  unzip -o /sdcard/Download/valkemon_v01_tela_inicial.zip termux_gitpush.sh
+
+---------------------------------------------------------------------
+6) PRÓXIMOS PASSOS (sugestão)
+---------------------------------------------------------------------
+  v0.2  Tela de "Novo jogo": nome do treinador e escolha do inicial
+  v0.3  Mapa 2D em tiles com movimento (D-pad na tela) e colisão
+  v0.4  Encontros em grama alta e tela de batalha
+  v0.5  Captura de monstros, time e menu de bolsa
+Cada versão virá em um zip com nome diferente
+(valkemon_v02_..., valkemon_v03_...) e um txt explicando as mudanças.
+
+Observação sobre arte: o treinador, o monstrinho, o logo e a cidade
+são criações originais para este projeto (não usam personagens nem
+logos de franquias existentes).
+=====================================================================

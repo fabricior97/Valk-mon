@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fabricior97.valkemon'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.fabricior97.valkemon'
+        minSdk 21          // Android 5.0+ (roda no Galaxy J5 Prime)
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
