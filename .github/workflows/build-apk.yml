@@ -26,7 +26,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Compilar APKs assinados - jogo e editor de mapas
+      - name: Compilar APKs assinados (release): jogo + editor de mapas
         run: gradle assembleRelease --no-daemon
 
       - name: Nomear APKs e conferir assinatura
