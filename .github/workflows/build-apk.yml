@@ -26,31 +26,24 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Compilar APKs assinados (release): jogo + editor de mapas
+      - name: Compilar APK assinado (release)
         run: gradle assembleRelease --no-daemon
 
-      - name: Nomear APKs e conferir assinatura
+      - name: Nomear APK e conferir assinatura
         run: |
           cp app/build/outputs/apk/release/app-release.apk Valkemon.apk
-          cp editor/build/outputs/apk/release/editor-release.apk ValkEditor.apk
-          APKSIGNER="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner"
-          "$APKSIGNER" verify --print-certs Valkemon.apk
-          "$APKSIGNER" verify --print-certs ValkEditor.apk
+          "$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner" verify --print-certs Valkemon.apk
 
-      - name: Guardar APKs como artefato
+      - name: Guardar APK como artefato
         uses: actions/upload-artifact@v4
         with:
-          name: Valkemon-APKs
-          path: |
-            Valkemon.apk
-            ValkEditor.apk
+          name: Valkemon-APK
+          path: Valkemon.apk
 
-      - name: Publicar APKs em Releases (baixar direto no celular)
+      - name: Publicar APK em Releases (baixar direto no celular)
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-build-${{ github.run_number }}
           name: Valkémon APK #${{ github.run_number }}
-          files: |
-            Valkemon.apk
-            ValkEditor.apk
+          files: Valkemon.apk

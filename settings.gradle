@@ -14,4 +14,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Valkemon"
 include ':app'
-include ':editor'
