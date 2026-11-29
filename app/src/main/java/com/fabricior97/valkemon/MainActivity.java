@@ -45,8 +45,9 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/www/index.html");
     }
 
-    /** Ponte JS -> Android (botao "Sair"). */
+    /** Ponte JS -> Android. */
     private class Bridge {
+        /** Botao "Sair". */
         @JavascriptInterface
         public void exit() {
             runOnUiThread(new Runnable() {
@@ -55,6 +56,26 @@ public class MainActivity extends Activity {
                     finish();
                 }
             });
+        }
+
+        /** Lista os arquivos .js da pasta assets/www/maps (mapas feitos no editor), separados por virgula. */
+        @JavascriptInterface
+        public String listMaps() {
+            try {
+                String[] arq = getAssets().list("www/maps");
+                StringBuilder sb = new StringBuilder();
+                if (arq != null) {
+                    for (String a : arq) {
+                        if (a.endsWith(".js")) {
+                            if (sb.length() > 0) sb.append(',');
+                            sb.append(a);
+                        }
+                    }
+                }
+                return sb.toString();
+            } catch (Exception e) {
+                return "";
+            }
         }
     }
 

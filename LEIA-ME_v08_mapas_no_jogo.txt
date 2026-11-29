@@ -1,0 +1,31 @@
+VALKÉMON - v0.8 - O JOGO LÊ OS MAPAS DO EDITOR
+==============================================
+
+COMO USAR
+---------
+1) No editor: Exportar para o jogo (gera nome.js, nome.png, nome.json).
+2) Copie SÓ o nome.js para:  app/src/main/assets/www/maps/
+   (o jogo carrega sozinho todos os .js dessa pasta; não precisa mexer no index.html)
+3) Faça o push e compile como sempre.
+
+Funciona com os dois formatos: o do editor v0.7 (ValkEditor.apk) e o do MapEdit.
+
+REGRAS
+------
+- Mapa chamado "inicio": o jogo começa nele. Sem "inicio", começa na ilha de sempre.
+- Portão norte da ilha: vai para o mapa "rota1" (ou o primeiro outro mapa que existir).
+- Entrada (porta) com destino "ilha" volta para a ilha (perto do portão).
+- Entrada com outro nome vai para o mapa com esse nome, no tile X,Y informado
+  (se X,Y estiver fora do mapa, usa o ponto de Início daquele mapa).
+- Bloqueado e água: o jogador não passa. Mato: a cada passo no mato há a chance
+  (taxa do mapa) de aparecer um Valkémon da lista (nome, nível mín, nível máx).
+- Ainda não existe tela de batalha: o aviso "Um X selvagem apareceu!" é só um toast.
+  Quando houver batalha, defina window.ValkOnEncounter = function (e) {...}
+  (recebe {mapa, nome, nivel}) e o jogo chama isso em vez do aviso.
+- A imagem do mapa é desenhada reta (1 tile = quadrado), o personagem sempre fica por cima.
+
+ARQUIVOS DESTE ZIP
+------------------
+app/src/main/assets/www/js/world.js         modo mapa + ilha
+app/src/main/assets/www/maps/LEIA-ME.txt    cria a pasta maps
+app/src/main/java/.../MainActivity.java     ganhou listMaps() (lista os .js da pasta maps)
